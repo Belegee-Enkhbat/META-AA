@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Marketing AI Agent Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <path d="M20 5 L35 15 L35 25 L20 35 L5 25 L5 15 Z" fill="none" stroke="#333" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="menu-icon">☰</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Main Chat Screen -->
+            <div id="main-chat-screen" class="screen active">
+                <div class="main-chat-container">
+                    <!-- Chat Header -->
+                    <div class="main-chat-header">
+                        <div class="agent-avatar">
+                            <svg width="50" height="50" viewBox="0 0 50 50">
+                                <path d="M25 5 L45 17.5 L45 32.5 L25 45 L5 32.5 L5 17.5 Z" fill="#0066cc" stroke="#0052a3" stroke-width="2"/>
+                                <circle cx="25" cy="22" r="3" fill="white"/>
+                                <path d="M18 30 Q25 35 32 30" stroke="white" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="agent-info">
+                            <h2>Marketing AI Superagent</h2>
+                            <p class="agent-status">🟢 オンライン - いつでもサポートします</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="main-chat-messages" id="main-chat-messages">
+                        <div class="message bot welcome-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p><strong>こんにちは、山本さん！</strong></p>
+                                <p>私はMarketing AI Superagentです。あなたのマーケティング活動を全面的にサポートします。</p>
+                                <p style="margin-top: 15px;">今日はどのようなサポートが必要ですか？</p>
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn" onclick="startFunction1()">📊 Media Operation Support AI × Optimization Score</button>
+                                    <button class="quick-action-btn" onclick="startFunction2()">💡 Variation Proposal ← Ad Creative Library API</button>
+                                    <button class="quick-action-btn" onclick="startFunction3()">📈 Meta AA Agent</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="main-chat-input-area">
+                        <div class="input-wrapper">
+                            <input type="text" id="main-chat-input" placeholder="メッセージを入力してください..." />
+                            <button class="send-btn" onclick="sendMainMessage()">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="input-hint">Enterキーで送信 | Shift+Enterで改行</div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel for Search Results and Reports -->
+                <div class="right-panel" id="right-panel">
+                    <div class="right-panel-header">
+                        <h3 id="right-panel-title">検索結果</h3>
+                        <button class="close-panel-btn" onclick="closeRightPanel()">✕</button>
+                    </div>
+                    <div class="right-panel-content" id="right-panel-content">
+                        <div class="panel-placeholder">
+                            <p>検索結果や分析レポートがここに表示されます</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Screen -->
+            <div id="journey-screen" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('welcome-screen')">← 戻る</button>
+                    <h1>① Journey - Media Operation Support AI Agent</h1>
+                </div>
+                <div class="content-wrapper">
+                    <div class="chat-interface">
+                        <div class="chat-header">
+                            <h3>🤖 AI-Chat</h3>
+                            <div class="chat-info">Meta_PF_Chat_bot</div>
+                        </div>
+                        <div class="chat-messages" id="journey-messages">
+                            <div class="message bot">
+                                <p>Metaへのお悩みいかがですか？</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" id="journey-input" placeholder="メッセージを入力..." />
+                            <button onclick="sendJourneyMessage()">送信</button>
+                        </div>
+                    </div>
+                    <div class="score-panel">
+                        <h3>最適化スコアを構成する2つの重要な要素</h3>
+                        <div class="score-display">
+                            <div class="score-circle">
+                                <div class="score-number">59</div>
+                                <div class="score-label">ポイント</div>
+                            </div>
+                            <button class="refresh-btn">🔄</button>
+                        </div>
+                        <div class="score-details">
+                            <div class="score-item">
+                                <h4>1. スコア</h4>
+                                <p>キャンペーン、広告セット、広告の最適化度合いを表すスコアは0～100ポイントの範囲です。</p>
+                            </div>
+                            <div class="score-item">
+                                <h4>2. 推奨項目</h4>
+                                <p>ビジネスプロフィールとキャンペーンの特性に合わせてパーソナライズされ、ランク付けされた推奨項目です。</p>
+                            </div>
+                        </div>
+                        <div class="recommendations-list">
+                            <h4>📊 AI推奨アクション</h4>
+                            <div id="recommendations-container"></div>
+                        </div>
+                        <button class="next-btn" onclick="showScreen('execution-partnership')">次へ: Execution →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution - Partnership Ads Hub -->
+            <div id="execution-partnership" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('journey-screen')">← 戻る</button>
+                    <h1>② Execution - Partnership Ads Hub</h1>
+                </div>
+                <div class="partnership-content">
+                    <div class="partnership-modal">
+                        <h2>Partnership Ads Hub</h2>
+                        <div class="info-section">
+                            <div class="info-item">
+                                <span class="info-number">1</span>
+                                <div>
+                                    <p><strong>In "Partners"</strong>, see all partners you have existing partnerships with or create new.</p>
+                                    <ul>
+                                        <li>"Issues" column help resolve account level issues.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-number">2</span>
+                                <div>
+                                    <p><strong>In "Content"</strong>, see content available from existing partners.</p>
+                                    <ul>
+                                        <li>"Issues" column help resolve content-level eligibility issues.</li>
+                                        <li>"Permissions" column provide status on contents permissions.</li>
+                                        <li>Filter the content by data, business asset, ad partners, permissions, or issues</li>
+                                        <li>Click on "save" icon to save a specific content in the "Saved" tab.</li>
+                                        <li>Your saved content will also pre-populated in the post picker of Ads Manager.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-number">3</span>
+                                <p>"Copy post ID" will copy the ID on the clipboard</p>
+                            </div>
+                        </div>
+                        <div class="partnership-table">
+                            <img src="data:image/svg+xml,%3Csvg width='600' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='600' height='300' fill='%23f5f5f5'/%3E%3Ctext x='300' y='150' text-anchor='middle' fill='%23999' font-size='16'%3EPartnership Table View%3C/text%3E%3C/svg%3E" alt="Partnership Table" style="width: 100%; border-radius: 8px;">
+                        </div>
+                        <button class="modal-btn" onclick="showScreen('execution-variation')">次へ: Variation Recommendation →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution - Variation Recommendation -->
+            <div id="execution-variation" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('execution-partnership')">← 戻る</button>
+                    <h1>② Execution - Variation Recommendation AI Agent</h1>
+                </div>
+                <div class="variation-content">
+                    <div class="variation-left">
+                        <h3>Meta Ad Library API</h3>
+                        <div id="ad-library-container">
+                            <!-- Ad library data will be loaded here -->
+                        </div>
+                        <div class="api-info">
+                            <h4>Meta広告ライブラリAPI</h4>
+                            <p>広告ライブラリはAPIに対応するようになりました。</p>
+                            <button class="api-btn" onclick="loadAdLibraryData()">広告データを読み込む</button>
+                        </div>
+                        <div class="creator-section">
+                            <h4>+ Creator Contents Recommend</h4>
+                        </div>
+                    </div>
+                    <div class="variation-right">
+                        <div class="agent-chat">
+                            <h3>Agent チャット</h3>
+                            <select class="agent-select">
+                                <option>Meta Ads Agent</option>
+                            </select>
+                            <div class="chat-messages" id="variation-messages">
+                                <div class="message bot">
+                                    <span class="icon">🎯</span>
+                                    <p>こんにちは！</p>
+                                </div>
+                                <div class="message bot">
+                                    <span class="icon">📊</span>
+                                    <p>▶ トレース</p>
+                                    <p>こんにちは！Meta Ad Library APIを活用するクリエイティブアシスタントとして支援させていただきます。</p>
+                                    <p>主な、消費者向け広告の生成支援を目的としています。効果的な広告生成を支援します。</p>
+                                </div>
+                            </div>
+                            <div class="suggestion-box">
+                                <p>マネとの差別化パターン一覧出してください</p>
+                                <div class="action-buttons">
+                                    <button class="action-btn">👍</button>
+                                    <button class="action-btn">👎</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="next-btn" onclick="showScreen('measurement-screen')">次へ: Measurement →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Measurement & Optimization -->
+            <div id="measurement-screen" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('execution-variation')">← 戻る</button>
+                    <h1>③ Measurement & Optimization</h1>
+                </div>
+                <div class="measurement-content">
+                    <h2>TOBIRAS Insight > Meta AA Agent</h2>
+                    <p class="subtitle">An AI that interactively analyzes distribution data accumulated by platform providers</p>
+                    <div class="measurement-layout">
+                        <div class="measurement-left">
+                            <div class="flow-diagram">
+                                <div class="flow-item">Marketer</div>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-item">Analytics Agent AI</div>
+                                <div class="flow-label">API</div>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-item">Meta AA</div>
+                            </div>
+                            <div class="analysis-grid">
+                                <div class="analysis-card">📊<br>Reach Analysis</div>
+                                <div class="analysis-card">👤<br>Profile Analysis</div>
+                                <div class="analysis-card">⏰<br>Time Slot Delivery<br>Result Analysis</div>
+                                <div class="analysis-card">↗️<br>True Lift Model</div>
+                                <div class="analysis-card">📈<br>Reserved Advertising<br>Effectiveness<br>Analysis</div>
+                                <div class="analysis-card">🛍️<br>Purchase<br>Attribution<br>Analysis</div>
+                            </div>
+                            <p class="analysis-note">and other analysis...</p>
+                        </div>
+                        <div class="measurement-right">
+                            <div class="agent-panel">
+                                <h3>Agent Chat 🤖</h3>
+                                <div class="chat-messages" id="measurement-messages">
+                                    <div class="message bot">
+                                        <span class="icon">📊</span>
+                                        <p>Hello, I would like to analyze the effectiveness of the campaign that was carried.</p>
+                                    </div>
+                                    <div class="message bot">
+                                        <span class="icon">✅</span>
+                                        <p>▶ Start</p>
+                                        <p>Great! I will be assisting you as an Amazon advertising analyzer agent. I have received information for analyzing the effectiveness of campaigns.</p>
+                                        <p>There are two main methods for analyzing effectiveness:</p>
+                                        <ul>
+                                            <li>1. True Lift Analysis</li>
+                                            <li>2. Time Zone Analysis: Advertisement Delivery CV</li>
+                                        </ul>
+                                    </div>
+                                    <div class="message bot">
+                                        <span class="icon">📈</span>
+                                        <p>▶ TrueLift analysis</p>
+                                        <p>Thank you for requesting a TrueLift analysis. Let's get started.</p>
+                                    </div>
+                                </div>
+                                <div class="toggle-section">
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span>Start now</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-note">
+                        <p>We are currently designing the system from obtained the API list, aiming for <strong style="color: #0066cc;">release within this year</strong>.</p>
+                        <p>Initially, we plan to apply for <strong>PoC SPI of $400,000</strong>.</p>
+                    </div>
+                    <button class="next-btn" onclick="showScreen('appendix-screen')">次へ: Appendix →</button>
+                </div>
+            </div>
+
+            <!-- Appendix Screen -->
+            <div id="appendix-screen" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('measurement-screen')">← 戻る</button>
+                    <h1>Appendix: How Meta AA Works</h1>
+                </div>
+                <div class="appendix-content">
+                    <div class="appendix-header">
+                        <p>By integrating data from TV to purchase, based on Facebook's "person" ID,</p>
+                        <h2 style="color: #0066cc;">the world's largest single-source panel is achieved.</h2>
+                        <p>It enables online/offline integrated attribution analysis and lift tests.</p>
+                    </div>
+                    <div class="appendix-diagram">
+                        <div class="data-sources">
+                            <h3>Data Sources</h3>
+                            <div class="source-item">STADIA - TV CM</div>
+                            <div class="source-item">📘 📷 - Digital Ads</div>
+                            <div class="source-item">🌐 - Website Visit</div>
+                            <div class="source-item">🏪 - In-store Visit</div>
+                            <div class="source-item">🛒 - EC/Offline Purchase</div>
+                            <div class="source-label">1st Party<br>(Client Data)</div>
+                        </div>
+                        <div class="funnel-diagram">
+                            <div class="funnel-item">💻 Awareness</div>
+                            <div class="funnel-item">📱 Interest</div>
+                            <div class="funnel-item">🤔 Consideration</div>
+                            <div class="funnel-item">🏪 Store Visit</div>
+                            <div class="funnel-item">🛒 Purchase</div>
+                            <div class="funnel-repeat">Repeat ↻</div>
+                            <div class="funnel-result">Optimization of Advertising Planning</div>
+                        </div>
+                        <div class="meta-aa-box">
+                            <h3>Meta<br>Advanced Analytics</h3>
+                            <div class="aa-info">
+                                <p><strong>Which media contributes to purchase or store visits?</strong></p>
+                                <p>Compared to control group, which target segment is more likely to show lift?</p>
+                                <p class="note">※Data cannot be extracted if the sample size does not reach 50.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="next-btn" onclick="showScreen('overview-screen')">次へ: Overview →</button>
+                </div>
+            </div>
+
+            <!-- Overview Screen -->
+            <div id="overview-screen" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('appendix-screen')">← 戻る</button>
+                    <h1>Integrated Marketing AI Agent</h1>
+                </div>
+                <div class="overview-content">
+                    <p class="overview-subtitle">We are developing an AI agent that interacts with users, connects AI application suites and data to derive answers.</p>
+                    <div class="overview-diagram">
+                        <div class="user-section">
+                            <div class="user-icon">👤</div>
+                        </div>
+                        <div class="agent-section">
+                            <h3>AI Agent</h3>
+                            <div class="agent-interface">
+                                <div class="agent-item">Planning</div>
+                                <div class="agent-item">Research</div>
+                                <div class="agent-item">Creative</div>
+                                <div class="agent-item highlight">Journey</div>
+                                <div class="agent-item highlight">Execution</div>
+                                <div class="agent-item">Experience</div>
+                                <div class="agent-item">Measurement<br>&Optimization</div>
+                            </div>
+                        </div>
+                        <div class="solutions-section">
+                            <h3>AI Solutions</h3>
+                            <div class="solution-item">AIQQ FLASH</div>
+                            <div class="solution-item">AIQQ TALK<br>People Model</div>
+                            <div class="solution-item">AICO2<br>Visual Idea Generator</div>
+                            <div class="solution-box highlight">
+                                ①Media Operation Support AI ×<br>Optimization Score
+                            </div>
+                            <div class="solution-box highlight">
+                                ②Variation Proposal ← Ad Creative<br>Library API<br>← Creator Contents Recommend
+                            </div>
+                            <div class="solution-item">∞ AI Chat</div>
+                            <div class="solution-box highlight">③ Meta AA Agent</div>
+                        </div>
+                        <div class="data-section">
+                            <h3>AI・Data Infra</h3>
+                            <div class="data-stack">
+                                <div class="data-item">汎用LLM<br>/ 生成AI</div>
+                                <div class="data-item">独自<br>AIモデル</div>
+                                <div class="data-item">調査<br>データ</div>
+                                <div class="data-item">People<br>Model</div>
+                                <div class="data-item">生活者<br>データ</div>
+                                <div class="data-item">Creative<br>Thinking<br>Model</div>
+                                <div class="data-item">業務<br>データ</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="next-btn" onclick="showScreen('next-step-screen')">次へ: Next Step →</button>
+                </div>
+            </div>
+
+            <!-- Next Step Screen -->
+            <div id="next-step-screen" class="screen">
+                <div class="header">
+                    <button class="back-btn" onclick="showScreen('overview-screen')">← 戻る</button>
+                </div>
+                <div class="next-step-content">
+                    <h1>Next Step</h1>
+                    <div class="next-step-message">
+                        <h2>Complete all existing development tasks.</h2>
+                        <h2>Proceed with the specific process of SPI application.</h2>
+                    </div>
+                    <button class="home-btn" onclick="showScreen('welcome-screen')">ホームに戻る</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api-data.js"></script>
+    <script src="historical-data.js"></script>
+    <script src="function1.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

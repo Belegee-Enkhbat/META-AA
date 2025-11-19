@@ -1,0 +1,62 @@
+﻿Function,Step,Subject,Chat Content,Automatic Output,Button Click Object
+Function 1,1,User,最適化スコアを確認したいです,Yes,
+Function 1,2,AI,かしこまりました。広告アカウントIDを選択してください。,Yes,
+Function 1,3,AI,[Account selector dropdown],No,Account selection dropdown + 確認 button
+Function 1,4,User,アカウント 379122459531219 を選択しました,No,User clicks 確認 button
+Function 1,5,AI,データを取得中...,Yes,
+Function 1,6,AI,[Optimization score circle display],Yes,
+Function 1,7,AI,📋 推奨事項を一つずつ確認していきます：,Yes,
+Function 1,8,AI,[Simple recommendation card with reasons],Yes,
+Function 1,9,AI,[詳細を表示 ▼ button],No,User clicks 詳細を表示 or 適用/却下 buttons
+Function 1,10,User,詳細を表示 OR 適用 OR 却下,No,User clicks expand/apply/reject buttons
+Function 1,11,AI,[Detailed breakdown OR confirmation message],Yes,
+Function 1,12,AI,[Individual item actions],No,User clicks プレビュー/適用 buttons on individual items
+Function 1,13,AI,[Applied summary and predicted effects],Yes,
+Function 2,1,User,広告のトレンド分析をしたいです,Yes,
+Function 2,2,AI,かしこまりました。Ad Creative Library APIを使用してトレンド分析を行います。,Yes,
+Function 2,3,User,キーワード「lipstick」で検索します,Yes,
+Function 2,4,AI,Ad Library APIで「lipstick」に関連する広告を検索中...,Yes,
+Function 2,5,AI,✅ 検索完了！「lipstick」に関連する広告を523件見つけました。右側のパネルで分析したい広告を選択してください。,Yes,
+Function 2,6,AI,[Right panel shows 20 selectable ads],No,User selects ads + clicks 分析を開始 button
+Function 2,7,User,広告カード X、Y を選択しました,Yes,
+Function 2,8,AI,✅ X件の広告を選択いただきました。,Yes,
+Function 2,9,User,トレンド分析を開始します,Yes,
+Function 2,10,AI,🤖 AIがトレンド分析を実行中...,Yes,
+Function 2,11,AI,✅ トレンド分析完了！詳細なレポートを右側のパネルで確認できます。,Yes,
+Function 2,12,AI,このトレンド分析を、あなたのアカウントの広告と比較しますか？,Yes,
+Function 2,13A,User,はい、比較します,No,User clicks はい比較します button
+Function 2,14A,AI,アカウント 379122459531219 の広告を読み込み中...,Yes,
+Function 2,15A,AI,[User ads selection],No,User clicks 選択して比較 button
+Function 2,16A,User,Campaign_Summer_2024 を比較します,Yes,
+Function 2,17A,AI,🤖 AIが比較分析中...,Yes,
+Function 2,18A,AI,[Comparison analysis report in right panel],Yes,
+Function 2,13B,User,スキップします,No,User clicks スキップ button
+Function 2,14B,AI,✅ トレンド分析が完了しました。他にご質問はございますか？,Yes,
+Function 3,1,User,クライアントから質問があります。広告のパフォーマンスについて分析をお願いします。,Yes,
+Function 3,2,AI,かしこまりました。Meta AA Agentが対応します。クライアントの知りたいことを詳しく教えてください。,Yes,
+Function 3,3,User,[Client question about Shiseido campaign],Yes,
+Function 3,4,AI,🤖 要件定義エージェント が分析中...,Yes,
+Function 3,5,AI,[Requirements analysis result],Yes,
+Function 3,6,AI,この分析方針でよろしいですか？,No,User responds yes/no
+Function 3,7,User,はい、その分析でお願いします,Yes,
+Function 3,8,AI,🤖 要件定義エージェント が商品情報を確認中...,Yes,
+Function 3,9,AI,[Product information confirmation],Yes,
+Function 3,10,AI,この商品情報で正しいですか？,No,User responds yes/no
+Function 3,11,User,はい、正しいです,Yes,
+Function 3,12,AI,🤖 データ準備エージェント がデータソースを確認中...,Yes,
+Function 3,13,AI,[Data source recommendations],Yes,
+Function 3,14,AI,この推奨データソースでよろしいですか？,No,User responds yes/no
+Function 3,15,User,はい、推奨通りでお願いします,Yes,
+Function 3,16,AI,Tobirasプラットフォーム内で、現在Yahoo!ショッピングのデータセットを使用予定です。このまま進めてよろしいですか？,No,User responds or requests change
+Function 3,17,User,Tobirasの中でRakutenのデータセットに切り替えてください。,Yes,
+Function 3,18,AI,🤖 データ準備エージェント: 承知しました。Tobiras内のデータセットをYahoo!ショッピングからRakutenに変更します...,Yes,
+Function 3,19,AI,✅ Tobiras > Rakutenデータセットに切り替えました。,Yes,
+Function 3,20,AI,[Analysis setup confirmation],Yes,
+Function 3,21,AI,分析を開始しますか？,No,User responds yes/no
+Function 3,22,User,はい、開始してください,Yes,
+Function 3,23,AI,🚀 分析を開始します...,Yes,
+Function 3,24,AI,[Analysis progress messages],Yes,
+Function 3,25,AI,✅ 分析が完了しました！,Yes,
+Function 3,26,AI,🤖 レポート作成エージェント が結果をまとめています...,Yes,
+Function 3,27,AI,[Complete TrueLift analysis report],Yes,
+Function 3,28,AI,📋 以上が分析レポートです。クライアントへの報告資料として、PDFでエクスポートすることも可能です。他にご質問はございますか？,Yes,
